@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidsStyle - Детская одежда</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                    <!-- Бургер-меню (только для мобильных) -->
+                    <div class="burger-menu" id="burgerMenu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-child"></i>
+                        <span>KidsStyle</span>
+                    </a>
+                </div>
+                
+                <div class="header-icons">
+                    <a href="account.html" class="icon-btn">
+                        <i class="fas fa-user"></i>
+                        <span>Кабинет</span>
+                    </a>
+                    <a href="wishlist.html" class="icon-btn">
+                        <i class="fas fa-heart"></i>
+                        <span>Избранное</span>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </a>
+                    <a href="cart.html" class="icon-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Корзина</span>
+                        <span class="badge" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+            
+            <nav class="navbar" id="navbar">
+                <a href="index.html" class="active">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="contacts.html">Контакты</a>
+                <a href="delivery.html">Доставка</a>
+                <a href="admin.html" class="admin-link">Админка</a>
+            </nav>
+            <div class="menu-overlay" id="menuOverlay"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Детская одежда с заботой о каждом</h1>
+                    <p>Натуральные материалы, удобные фасоны и яркие цвета</p>
+                    <a href="catalog.html" class="btn">В каталог</a>
+                </div>
+                <div class="hero-image">
+                    <img src="img/kids.jpg" alt="Дети">
+                </div>
+            </section>
+
+            <section class="categories">
+                <h2>Популярные категории</h2>
+                <div class="category-grid">
+                    <a href="catalog.html?gender=мальчик" class="category-card">
+                        <img src="img/boy.png" alt="Мальчики">
+                        <h3>Для мальчиков</h3>
+                    </a>
+
+                    <a href="catalog.html?gender=девочка" class="category-card">
+                        <img src="img/girl.png" alt="Девочки">
+                        <h3>Для девочек</h3>
+                    </a>
+
+                    <a href="catalog.html?gender=малыши" class="category-card">
+                        <img src="img/baby.png" alt="Малыши">
+                        <h3>Для малышей</h3>
+                    </a>
+                </div>
+            </section>
+
+            <section class="new-products">
+                <h2>Новинки</h2>
+                <div class="products-grid" id="newProducts"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>KidsStyle</h3>
+                    <p>© 2023 Все права защищены</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <a href="#">Доставка</a>
+                    <a href="#">Оплата</a>
+                    <a href="#">Возврат</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>+7 (999) 123-45-67</p>
+                    <p>info@kidsstyle.ru</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Модальное окно товара -->
+    <div id="productModal" class="modal-overlay">
+        <div class="product-modal">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <div class="modal-content" id="modalContent">
+                <!-- Контент будет загружаться через JS -->
+            </div>
+        </div>
+    </div>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

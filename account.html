@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - KidsStyle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                    <div class="burger-menu" id="burgerMenu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>                
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-child"></i>
+                        <span>KidsStyle</span>
+                    </a>
+                </div>
+                
+                <div class="header-icons">
+                    <a href="account.html" class="icon-btn active">
+                        <i class="fas fa-user"></i>
+                        <span>Кабинет</span>
+                    </a>
+                    <a href="wishlist.html" class="icon-btn">
+                        <i class="fas fa-heart"></i>
+                        <span>Избранное</span>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </a>
+                    <a href="cart.html" class="icon-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Корзина</span>
+                        <span class="badge" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+            
+            <nav class="navbar" id="navbar">
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="contacts.html">Контакты</a>
+                <a href="delivery.html">Доставка</a>
+                <a href="admin.html" class="admin-link">Админка</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="account-layout">
+                <aside class="account-sidebar">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h3 id="userName">Гость</h3>
+                            <p id="userEmail">Войдите в аккаунт</p>
+                        </div>
+                    </div>
+                    
+                    <nav class="account-nav">
+                        <button onclick="showTab('profile')" class="active">Профиль</button>
+                        <button onclick="showTab('orders')">Заказы</button>
+                        <button onclick="showTab('settings')">Настройки</button>
+                        <button id="logoutBtn" class="logout">Выйти</button>
+                    </nav>
+                </aside>
+
+                <section class="account-content">
+                    <div id="profileTab" class="tab-content active">
+                        <h2>Профиль</h2>
+                        
+                        <div id="loginForm">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="loginEmail" placeholder="Введите email">
+                            </div>
+                            <div class="form-group">
+                                <label>Пароль</label>
+                                <input type="password" id="loginPassword" placeholder="Введите пароль">
+                            </div>
+                            <button id="loginBtn" class="btn">Войти</button>
+                            <button id="registerBtn" class="btn btn-outline">Регистрация</button>
+                        </div>
+
+                        <div id="profileInfo" class="hidden">
+                            <p><strong>Имя:</strong> <span id="profileName"></span></p>
+                            <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                            <p><strong>Телефон:</strong> <span id="profilePhone"></span></p>
+                            <button id="editProfileBtn" class="btn btn-outline">Редактировать</button>
+                        </div>
+                    </div>
+
+                    <div id="ordersTab" class="tab-content">
+                        <h2>Мои заказы</h2>
+                        <div id="ordersList"></div>
+                    </div>
+
+                    <div id="settingsTab" class="tab-content">
+                        <h2>Настройки</h2>
+                        <div class="form-group">
+                            <label>Новый пароль</label>
+                            <input type="password" id="newPassword">
+                        </div>
+                        <div class="form-group">
+                            <label>Подтвердите пароль</label>
+                            <input type="password" id="confirmPassword">
+                        </div>
+                        <button id="changePasswordBtn" class="btn">Изменить пароль</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>KidsStyle</h3>
+                    <p>© 2023 Все права защищены</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <a href="#">Доставка</a>
+                    <a href="#">Оплата</a>
+                    <a href="#">Возврат</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>+7 (999) 123-45-67</p>
+                    <p>info@kidsstyle.ru</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Модальное окно товара -->
+    <div id="productModal" class="modal-overlay">
+        <div class="product-modal">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <div class="modal-content" id="modalContent">
+                <!-- Контент будет загружаться через JS -->
+            </div>
+        </div>
+    </div>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

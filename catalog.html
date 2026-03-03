@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - KidsStyle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                    <!-- Бургер-меню (только для мобильных) -->
+                    <div class="burger-menu" id="burgerMenu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-child"></i>
+                        <span>KidsStyle</span>
+                    </a>
+                </div>
+                
+                <div class="header-icons">
+                    <a href="account.html" class="icon-btn">
+                        <i class="fas fa-user"></i>
+                        <span>Кабинет</span>
+                    </a>
+                    <a href="wishlist.html" class="icon-btn">
+                        <i class="fas fa-heart"></i>
+                        <span>Избранное</span>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </a>
+                    <a href="cart.html" class="icon-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Корзина</span>
+                        <span class="badge" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+            
+            <nav class="navbar" id="navbar">
+                <a href="index.html">Главная</a>
+                <a href="catalog.html" class="active">Каталог</a>
+                <a href="contacts.html">Контакты</a>
+                <a href="delivery.html">Доставка</a>
+                <a href="admin.html" class="admin-link">Админка</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="catalog-header">
+                <h1>Каталог товаров</h1>
+                <div class="catalog-controls">
+                    <select id="sortSelect">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">Сначала дешевые</option>
+                        <option value="price-desc">Сначала дорогие</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="catalog-layout">
+                <aside class="filters">
+                    <h3>Фильтры</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Категория</h4>
+                        <label><input type="checkbox" class="category-filter" value="одежда"> Одежда</label>
+                        <label><input type="checkbox" class="category-filter" value="обувь"> Обувь</label>
+                        <label><input type="checkbox" class="category-filter" value="аксессуары"> Аксессуары</label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Возраст</h4>
+                        <label><input type="checkbox" class="age-filter" value="0-3"> 0-3 года</label>
+                        <label><input type="checkbox" class="age-filter" value="3-7"> 3-7 лет</label>
+                        <label><input type="checkbox" class="age-filter" value="7-14"> 7-14 лет</label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Пол</h4>
+                        <label><input type="checkbox" class="gender-filter" value="мальчик"> Мальчик</label>
+                        <label><input type="checkbox" class="gender-filter" value="девочка"> Девочка</label>
+                        <label><input type="checkbox" class="gender-filter" value="малыши"> Малыши</label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Цена</h4>
+                        <input type="range" id="priceRange" min="0" max="5000" value="5000">
+                        <div class="price-values">
+                            <span>0 ₽</span>
+                            <span id="priceValue">5000 ₽</span>
+                        </div>
+                    </div>
+
+                    <button id="applyFilters" class="btn">Применить</button>
+                    <button id="resetFilters" class="btn btn-outline">Сбросить</button>
+                </aside>
+
+                <section class="products-section">
+                    <div class="products-info">
+                        Найдено: <span id="productsCount">100</span> товаров
+                    </div>
+
+                    <div class="products-grid" id="catalogProducts"></div>
+
+                <div class="pagination">
+                    <button id="firstPage" class="page-btn" title="В начало">
+                        <i class="fas fa-angle-double-left"></i>
+                    </button>
+                    <button id="prevPage" class="page-btn" title="Назад">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div id="pageNumbers" class="page-numbers"></div>
+                    <button id="nextPage" class="page-btn" title="Вперед">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button id="lastPage" class="page-btn" title="В конец">
+                        <i class="fas fa-angle-double-right"></i>
+                    </button>
+                </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>KidsStyle</h3>
+                    <p>© 2023 Все права защищены</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <a href="#">Доставка</a>
+                    <a href="#">Оплата</a>
+                    <a href="#">Возврат</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>+7 (999) 123-45-67</p>
+                    <p>info@kidsstyle.ru</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+<!-- Модальное окно товара -->
+    <div id="productModal" class="modal-overlay">
+        <div class="product-modal">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <div class="modal-content" id="modalContent">
+                <!-- Контент будет загружаться через JS -->
+            </div>
+        </div>
+    </div>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
